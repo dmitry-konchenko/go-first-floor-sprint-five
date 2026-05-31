@@ -34,15 +34,10 @@ type DaySteps struct {
 
 // Parse парсит строку с данными формата "678,0h50m"
 func (ds *DaySteps) Parse(datastring string) error {
-	// Разделить строку на слайс строк
 	parts := strings.Split(datastring, ",")
-
-	// Проверить, чтобы длина слайса была равна 2
 	if len(parts) != 2 {
 		return ErrInvalidFormat
 	}
-
-	// Преобразовать первый элемент (количество шагов) в int
 	steps, err := strconv.Atoi(parts[0])
 	if err != nil {
 		return ErrInvalidSteps
@@ -51,8 +46,6 @@ func (ds *DaySteps) Parse(datastring string) error {
 		return ErrNegativeSteps
 	}
 	ds.Steps = steps
-
-	// Преобразовать второй элемент в time.Duration
 	duration, err := time.ParseDuration(parts[1])
 	if err != nil {
 		return ErrInvalidDuration
@@ -61,23 +54,17 @@ func (ds *DaySteps) Parse(datastring string) error {
 		return ErrNegativeDuration
 	}
 	ds.Duration = duration
-
 	return nil
 }
 
 // ActionInfo формирует и возвращает строку с данными о прогулке
 func (ds DaySteps) ActionInfo() (string, error) {
-	// Вычислить дистанцию
 	distance := spentenergy.Distance(ds.Steps, ds.Height)
-
-	// Вычислить количество сожжённых калорий
 	calories, err := spentenergy.WalkingSpentCalories(ds.Steps, ds.Weight, ds.Height, ds.Duration)
 	if err != nil {
 		return "", fmt.Errorf("%w: %v", ErrCaloriesCalculation, err)
 	}
-
-	// Сформировать и вернуть строку с информацией
-	result := fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.",
+	result := fmt.Sprintf("Количество шагов: %d.\nДистанция составила %.2f км.\nВы сожгли %.2f ккал.\n",
 		ds.Steps, distance, calories)
 
 	return result, nil

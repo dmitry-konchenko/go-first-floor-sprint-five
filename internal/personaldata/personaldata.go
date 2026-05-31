@@ -11,5 +11,5 @@ type Personal struct {
 
 // Print выводит данные пользователя на экран
 func (p Personal) Print() {
-	fmt.Printf("Имя: %s, Вес: %.1f кг, Рост: %.2f м", p.Name, p.Weight, p.Height)
+	fmt.Printf("Имя: %s\nВес: %.2f\nРост: %.2f\n", p.Name, p.Weight, p.Height)
 }
